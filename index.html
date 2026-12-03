@@ -1,0 +1,581 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="SOL">
+<meta name="theme-color" content="#000000">
+<meta name="robots" content="noindex">
+<title>SOL tracker</title>
+<link rel="apple-touch-icon" href="data:image/png;base64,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">
+<link rel="icon" href="data:image/png;base64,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">
+<style>
+:root {
+  --bg: #000; --panel: #121212; --line: #2a2a2a; --fg: #f2f2f2; --muted: #8a8a8a;
+  --ok: #4ade80; --bad: #f87171; --warn: #fbbf24;
+  --serif: ui-serif, "New York", Georgia, "Times New Roman", serif;
+  --sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", system-ui, "Segoe UI", Roboto, sans-serif;
+  --pad: clamp(8px, 1.6vmin, 18px);
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; background: var(--bg); color: var(--fg); font-family: var(--sans); overflow: hidden; -webkit-text-size-adjust: 100%; }
+body { -webkit-tap-highlight-color: transparent; -webkit-user-select: none; user-select: none; }
+.app { height: 100vh; height: 100dvh; display: flex; flex-direction: column; gap: var(--pad);
+  padding: calc(var(--pad) + env(safe-area-inset-top)) calc(var(--pad) + env(safe-area-inset-right)) calc(var(--pad) + env(safe-area-inset-bottom)) calc(var(--pad) + env(safe-area-inset-left));
+  transition: transform 1.5s ease; }
+.screens { flex: 1 1 auto; min-height: 0; position: relative; cursor: pointer; }
+.screen { display: grid; gap: var(--pad); align-content: center; height: 100%; min-height: 0; }
+.screen.off { display: none; }
+.card { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: clamp(10px, 2vmin, 22px); min-width: 0; }
+.label { font-size: clamp(10px, 1.9vmin, 15px); color: var(--muted); text-transform: uppercase; letter-spacing: .07em; }
+.small { font-size: clamp(11px, 2vmin, 16px); }
+.muted { color: var(--muted); }
+.num { font-variant-numeric: tabular-nums; }
+.up { color: var(--ok); } .down { color: var(--bad); } .warn { color: var(--warn); }
+.err { color: var(--bad); font-size: clamp(11px, 1.9vmin, 14px); margin: 4px 0 0; }
+.note { margin: 4px 0 0; }
+[hidden] { display: none !important; }
+
+.pricerow { display: flex; align-items: baseline; flex-wrap: wrap; gap: 2px 14px; margin: 4px 0; }
+.big { font-family: var(--serif); font-size: clamp(40px, 15vmin, 150px); line-height: 1; font-variant-numeric: tabular-nums; }
+.mid { font-family: var(--serif); font-size: clamp(24px, 7.5vmin, 66px); line-height: 1.05; font-variant-numeric: tabular-nums; margin: 2px 0; }
+.chg { font-size: clamp(16px, 4.8vmin, 44px); font-variant-numeric: tabular-nums; font-weight: 600; }
+.duo { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--pad); }
+.levels { display: grid; grid-template-columns: repeat(auto-fit, minmax(84px, 1fr)); gap: 6px; margin-top: 6px; }
+.chip { border: 1px solid var(--line); border-radius: 10px; padding: 6px 8px; min-width: 0; }
+.chip.next { border-color: var(--ok); }
+.chip .p { display: block; font-family: var(--serif); font-size: clamp(18px, 5.2vmin, 48px); line-height: 1.1; font-variant-numeric: tabular-nums; }
+.chip .s { display: block; font-size: clamp(10px, 1.8vmin, 14px); color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-variant-numeric: tabular-nums; }
+.chip.hit { border-color: var(--ok); background: var(--ok); color: #000; animation: blink 1s steps(1, end) infinite; }
+.chip.hit .s { color: inherit; }
+@keyframes blink { 0% { background: var(--ok); color: #000; } 50% { background: transparent; color: var(--ok); } }
+@media (orientation: portrait) {
+  .ov .big { font-size: clamp(40px, 19vmin, 170px); }
+  .ov .mid { font-size: clamp(24px, 10vmin, 80px); }
+  .ov .chip .p { font-size: clamp(18px, 6.5vmin, 54px); }
+}
+@media (orientation: landscape) {
+  .ov { grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); grid-template-rows: minmax(0, 1fr) minmax(0, 1fr); align-content: stretch; }
+  .ov .pricecard { grid-row: 1 / span 2; display: flex; flex-direction: column; justify-content: center; }
+  .ov .duo .card, .ov .levelscard { display: flex; flex-direction: column; justify-content: center; }
+  .ov .big { font-size: clamp(40px, 26vmin, 230px); }
+  .ov .chg { font-size: clamp(16px, 6.5vmin, 56px); }
+  .ov .mid { font-size: clamp(24px, 9.5vmin, 90px); }
+  .ov .chip .p { font-size: clamp(18px, 6.5vmin, 60px); }
+  .ov .label { font-size: clamp(10px, 2.6vmin, 18px); }
+  .ov .small, .ov .chip .s { font-size: clamp(11px, 2.8vmin, 20px); }
+}
+
+.track { position: relative; height: 70px; margin-top: 6px; }
+.track .bar { position: absolute; left: 0; right: 0; top: 32px; height: 8px; border-radius: 4px; background: #262626; }
+.track .fill { position: absolute; left: 0; top: 0; bottom: 0; border-radius: 4px; opacity: .65; }
+.track .mark { position: absolute; top: 24px; width: 4px; height: 24px; margin-left: -2px; border-radius: 2px; background: var(--fg); }
+.track .now { position: absolute; top: 0; transform: translateX(-50%); font-weight: 600; white-space: nowrap; font-variant-numeric: tabular-nums; font-size: clamp(12px, 2.3vmin, 18px); }
+.track .end { position: absolute; top: 52px; font-size: clamp(11px, 1.9vmin, 14px); color: var(--muted); white-space: nowrap; font-variant-numeric: tabular-nums; }
+.track .l { left: 0; } .track .r { right: 0; }
+.legend { display: flex; justify-content: space-between; gap: 8px; }
+
+table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; font-size: clamp(12px, 2.4vmin, 19px); }
+th { text-align: right; font-weight: 600; font-size: clamp(10px, 1.8vmin, 14px); color: var(--muted); padding: 4px 6px; border-bottom: 1px solid var(--line); white-space: nowrap; }
+td { text-align: right; padding: 7px 6px; border-bottom: 1px solid var(--line); white-space: nowrap; }
+th:first-child, td:first-child { text-align: left; }
+tr.next td { font-weight: 600; } tr.next td:first-child { color: var(--ok); }
+tr.hit td { color: var(--ok); font-weight: 700; }
+.check { width: 22px; height: 22px; accent-color: var(--ok); vertical-align: middle; }
+
+.chart { position: relative; height: 100%; min-height: 150px; }
+.chartcard { display: flex; flex-direction: column; min-height: 0; height: 100%; }
+.chartcard .chart { flex: 1 1 auto; }
+.chart svg { display: block; position: absolute; inset: 0; width: 100%; height: 100%; }
+.chart text { fill: var(--muted); font-size: 11px; font-family: var(--sans); }
+.tip { position: absolute; pointer-events: none; background: #1d1d1d; border: 1px solid var(--line); border-radius: 8px; padding: 5px 8px; font-size: 12px; white-space: nowrap; font-variant-numeric: tabular-nums; }
+
+.settings { align-content: start; overflow-y: auto; -webkit-overflow-scrolling: touch; cursor: default; }
+@media (orientation: landscape) { .settings { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: start; } }
+.form { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 8px; margin-top: 6px; -webkit-user-select: text; user-select: text; }
+.form label, .planrow label { display: grid; gap: 2px; font-size: 12px; color: var(--muted); }
+input[type=number] { font: inherit; font-size: 16px; padding: 7px 8px; border-radius: 8px; border: 1px solid var(--line); background: #000; color: var(--fg); min-width: 0; width: 100%; }
+.foot { grid-column: 1 / -1; display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+.btn { font: inherit; font-size: 14px; padding: 7px 14px; border-radius: 8px; border: 1px solid var(--fg); background: var(--fg); color: #000; cursor: pointer; }
+.btn2 { font: inherit; font-size: 13px; padding: 5px 12px; border-radius: 999px; border: 1px solid var(--line); background: transparent; color: var(--fg); cursor: pointer; }
+.planrow { display: grid; grid-template-columns: 1fr 1fr auto; gap: 8px; align-items: end; margin-top: 6px; }
+.filledrow { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-top: 6px; font-variant-numeric: tabular-nums; }
+.ok { color: var(--ok); }
+ul.how { margin: 4px 0 0; padding-left: 18px; display: grid; gap: 2px; }
+
+.barline { display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: clamp(11px, 1.9vmin, 14px); color: var(--muted); }
+.live { display: inline-flex; align-items: center; gap: 6px; font-variant-numeric: tabular-nums; min-width: 0; white-space: nowrap; overflow: hidden; }
+.dot { width: 8px; height: 8px; border-radius: 50%; background: var(--ok); flex: none; animation: pulse 2s ease-in-out infinite; }
+.dot.stale { background: var(--bad); animation: none; }
+@keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: .3; } }
+.pips { display: inline-flex; }
+.pip { width: 28px; height: 28px; border: 0; background: transparent; padding: 0; cursor: pointer; display: inline-grid; place-items: center; }
+.pip::before { content: ""; width: 8px; height: 8px; border-radius: 4px; background: #333; }
+.pip.on::before { width: 20px; background: var(--fg); }
+.tool { font: inherit; font-size: inherit; padding: 4px 10px; border-radius: 999px; border: 1px solid var(--line); background: transparent; color: var(--muted); cursor: pointer; white-space: nowrap; }
+.tool.on { color: var(--ok); border-color: var(--ok); }
+.hint { text-align: center; }
+@media (prefers-reduced-motion: reduce) { .chip.hit, .dot { animation: none; } }
+</style>
+</head>
+<body>
+<div class="app" id="app">
+  <main class="screens" id="screens">
+
+    <section class="screen ov" data-screen="0">
+      <div class="card pricecard">
+        <div class="label">SOL / USDT</div>
+        <div class="pricerow">
+          <span class="big" id="price">—</span>
+          <span><span class="chg" id="chg">—</span> <span class="muted small">24h</span></span>
+        </div>
+        <div class="muted small">24h low <span class="num" id="low">—</span> · high <span class="num" id="high">—</span></div>
+        <p class="err" id="priceErr" hidden>Can't reach the price feed. Retrying every 15 seconds.</p>
+      </div>
+      <div class="duo">
+        <div class="card">
+          <div class="label">Balance (est.)</div>
+          <div class="mid" id="equity">—</div>
+        </div>
+        <div class="card">
+          <div class="label">Liquidation</div>
+          <div class="mid" id="liq">—</div>
+          <div class="muted small" id="liqdist">—</div>
+        </div>
+      </div>
+      <div class="card levelscard">
+        <div class="label">Close short at</div>
+        <div class="levels" id="levels"></div>
+        <p class="muted small note" id="allFilled" hidden>All planned closes have filled.</p>
+        <p class="muted small note" id="noSetup" hidden>No positions yet. Tap through to Settings to add them.</p>
+      </div>
+    </section>
+
+    <section class="screen off" data-screen="1">
+      <div class="card">
+        <div class="label">Price between liquidation and next close</div>
+        <div class="track" id="track"></div>
+        <div class="legend muted small"><span><span id="lgLiq">Liquidation</span> · net long <span class="num" id="net">—</span> SOL</span><span id="lgNext">Next short close</span></div>
+      </div>
+      <div class="card">
+        <div class="label">Short close plan · tick when filled</div>
+        <table>
+          <thead><tr><th>Close at</th><th>SOL</th><th>Distance</th><th>Short left</th><th>Liq. after</th><th>Filled</th></tr></thead>
+          <tbody id="planBody"></tbody>
+        </table>
+        <p class="muted small note">“Liq. after” assumes SOL reaches that price and every step above it has filled.</p>
+      </div>
+    </section>
+
+    <section class="screen off" data-screen="2">
+      <div class="card chartcard">
+        <div class="label">Last 24 hours · hourly</div>
+        <div class="chart" id="chart"></div>
+        <p class="err" id="chartErr" hidden>The chart didn't load.</p>
+      </div>
+    </section>
+
+    <section class="screen off settings" data-screen="3">
+      <div class="card">
+        <div class="label">Positions and balance</div>
+        <p class="muted small note">Copy from your exchange. Equity = total balance including open P&amp;L.</p>
+        <form class="form" id="posForm" novalidate>
+          <label>Long size (SOL)<input name="long_qty" type="number" step="any" inputmode="decimal"></label>
+          <label>Long entry ($)<input name="long_entry" type="number" step="any" inputmode="decimal"></label>
+          <label>Short size (SOL)<input name="short_qty" type="number" step="any" inputmode="decimal"></label>
+          <label>Short entry ($)<input name="short_entry" type="number" step="any" inputmode="decimal"></label>
+          <label>Equity now ($)<input name="equity" type="number" step="any" inputmode="decimal"></label>
+          <label>Maint. margin (%)<input name="mmr_pct" type="number" step="any" inputmode="decimal"></label>
+          <div class="foot"><button class="btn" type="submit">Save</button><span class="ok small" id="posSaved" hidden>Saved.</span><span class="err" id="posBad" hidden>Fill every box, and wait for the live price.</span></div>
+        </form>
+      </div>
+      <div class="card">
+        <div class="label">Close plan</div>
+        <div id="planEdit"></div>
+        <div class="foot" style="margin-top:8px"><button class="btn2" type="button" id="addStep">+ Add step</button><button class="btn" type="button" id="savePlan">Save plan</button><span class="ok small" id="planSaved" hidden>Saved.</span><span class="err" id="planBad" hidden>Each step needs a price and a size.</span></div>
+      </div>
+      <div class="card">
+        <div class="label">Filled closes</div>
+        <div id="filledList"></div>
+        <p class="muted small note" id="noneFilled">None yet. Tick “Filled” on the plan screen when a close fills.</p>
+      </div>
+      <div class="card">
+        <div class="label">How it works</div>
+        <ul class="how muted small">
+          <li>Price: Crypto.com Exchange SOL/USDT, or a backup exchange if it can't be reached (named at the bottom). Refreshes every 15 s.</li>
+          <li>Balance = wallet + open P&amp;L of both positions at the live price.</li>
+          <li>Liquidation = where balance falls to the maintenance margin on both positions. Fees and funding aren't included.</li>
+          <li>Ticking Filled closes that much short at its planned price. Everything is saved on this device only.</li>
+        </ul>
+      </div>
+    </section>
+
+  </main>
+  <p class="muted small hint" id="a2hs" hidden>For full screen: tap Share, then “Add to Home Screen”, and open it from there.</p>
+  <footer class="barline">
+    <span class="live"><span class="dot" id="dot"></span><span id="tick">—</span><span id="src"></span></span>
+    <span class="pips">
+      <button class="pip on" data-go="0" aria-label="Overview"></button>
+      <button class="pip" data-go="1" aria-label="Close plan"></button>
+      <button class="pip" data-go="2" aria-label="Chart"></button>
+      <button class="pip" data-go="3" aria-label="Settings"></button>
+    </span>
+    <button class="tool" id="wakeBtn" type="button">Keep on</button>
+  </footer>
+  <p class="err" id="wakeFail" hidden>This phone won't let the page keep the screen on. Set Auto-Lock to Never in Settings → Display &amp; Brightness.</p>
+</div>
+
+<script>
+(function () {
+  'use strict';
+  var KEY = 'solTracker.v1';
+  var $ = function (id) { return document.getElementById(id); };
+
+  // ---------- storage ----------
+  function load() { try { var s = JSON.parse(localStorage.getItem(KEY)); return s && typeof s === 'object' ? s : null; } catch (e) { return null; } }
+  function persist() { try { localStorage.setItem(KEY, JSON.stringify(state)); return true; } catch (e) { return false; } }
+  function fromLink() {
+    var m = location.hash.match(/[#&]d=([^&]+)/) || location.search.match(/[?&]d=([^&]+)/);
+    if (!m) return null;
+    try {
+      var b = m[1].replace(/-/g, '+').replace(/_/g, '/');
+      while (b.length % 4) b += '=';
+      var o = JSON.parse(decodeURIComponent(escape(atob(b))));
+      var p = o.p || [];
+      return {
+        positions: { long_qty: +p[0], long_entry: +p[1], short_qty: +p[2], short_entry: +p[3], wallet: +p[4], mmr_pct: +p[5] },
+        plan: (o.s || []).map(function (s, i) { return { id: 's' + (i + 1), price: +s[0], qty: +s[1], done: !!s[2] }; })
+      };
+    } catch (e) { return null; }
+  }
+  var state = load();
+  if (!state) { state = fromLink() || { positions: null, plan: [] }; persist(); }
+  if (!Array.isArray(state.plan)) state.plan = [];
+
+  // ---------- formatting ----------
+  function fin(v) { return v != null && isFinite(v); }
+  function money(v) { return fin(v) ? '$' + Number(v).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) : '—'; }
+  function spct(v, dp) { return fin(v) ? (v > 0 ? '+' : '') + Number(v).toFixed(dp) + '%' : '—'; }
+  function qty(v) { return fin(v) ? Number(v).toLocaleString('en-US', { maximumFractionDigits: 3 }) : '—'; }
+  function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
+
+  // ---------- maths ----------
+  function liqOf(L, eL, S, eS, W, m) {
+    var N = L - S, M = m * (L + S), K = W - L * eL + S * eS;
+    if (N > M && K < 0) return { liq: -K / (N - M), side: 'below' };
+    if (N < M && K > 0) return { liq: K / (M - N), side: 'above' };
+    return { liq: null, side: 'none' };
+  }
+  function account(P) {
+    var p = state.positions; if (!p || !fin(P)) return null;
+    var m = (p.mmr_pct || 0) / 100;
+    var upnl = p.long_qty * (P - p.long_entry) + p.short_qty * (p.short_entry - P);
+    var r = liqOf(p.long_qty, p.long_entry, p.short_qty, p.short_entry, p.wallet, m);
+    return { equity: p.wallet + upnl, net: p.long_qty - p.short_qty, liq: r.liq, side: r.side, dist: r.liq == null ? null : Math.abs(P - r.liq) / P * 100 };
+  }
+  function ladder(P) {
+    var p = state.positions; if (!p) return [];
+    var m = (p.mmr_pct || 0) / 100, S = p.short_qty, W = p.wallet;
+    return state.plan.slice().sort(function (a, b) { return a.price - b.price; }).map(function (s) {
+      var row = { id: s.id, price: s.price, qty: s.qty, done: !!s.done, away: fin(P) ? (s.price - P) / P * 100 : null, left: null, liqAfter: null };
+      if (!s.done) { var q = Math.min(s.qty, S); W += q * (p.short_entry - s.price); S -= q; row.left = S; row.liqAfter = liqOf(p.long_qty, p.long_entry, S, p.short_entry, W, m).liq; }
+      return row;
+    });
+  }
+
+  // ---------- price feeds ----------
+  function getJSON(url) {
+    var ctl = window.AbortController ? new AbortController() : null;
+    var t = setTimeout(function () { if (ctl) ctl.abort(); }, 8000);
+    return fetch(url, { cache: 'no-store', signal: ctl ? ctl.signal : undefined }).then(function (r) {
+      clearTimeout(t); if (!r.ok) throw new Error('HTTP ' + r.status); return r.json();
+    }, function (e) { clearTimeout(t); throw e; });
+  }
+  var SOURCES = [
+    { name: 'Crypto.com',
+      ticker: function () { return getJSON('https://api.crypto.com/exchange/v1/public/get-tickers?instrument_name=SOL_USDT').then(function (j) { var d = j.result.data[0]; return { price: +d.a, change: +d.c * 100, high: +d.h, low: +d.l, time: +d.t || Date.now() }; }); },
+      candles: function () { return getJSON('https://api.crypto.com/exchange/v1/public/get-candlestick?instrument_name=SOL_USDT&timeframe=1h&count=25').then(function (j) { return j.result.data.map(function (c) { return { t: +c.t, c: +c.c }; }); }); } },
+    { name: 'Binance',
+      ticker: function () { return getJSON('https://api.binance.com/api/v3/ticker/24hr?symbol=SOLUSDT').then(function (d) { return { price: +d.lastPrice, change: +d.priceChangePercent, high: +d.highPrice, low: +d.lowPrice, time: +d.closeTime || Date.now() }; }); },
+      candles: function () { return getJSON('https://api.binance.com/api/v3/klines?symbol=SOLUSDT&interval=1h&limit=25').then(function (a) { return a.map(function (k) { return { t: +k[0], c: +k[4] }; }); }); } },
+    { name: 'Coinbase',
+      ticker: function () { return getJSON('https://api.exchange.coinbase.com/products/SOL-USD/stats').then(function (d) { var last = +d.last, open = +d.open; return { price: last, change: open ? (last / open - 1) * 100 : null, high: +d.high, low: +d.low, time: Date.now() }; }); },
+      candles: function () { return getJSON('https://api.exchange.coinbase.com/products/SOL-USD/candles?granularity=3600').then(function (a) { return a.slice(0, 25).map(function (k) { return { t: k[0] * 1000, c: +k[4] }; }).reverse(); }); } },
+    { name: 'CoinGecko',
+      ticker: function () { return getJSON('https://api.coingecko.com/api/v3/coins/markets?vs_currency=usd&ids=solana').then(function (a) { var d = a[0]; return { price: +d.current_price, change: +d.price_change_percentage_24h, high: +d.high_24h, low: +d.low_24h, time: Date.parse(d.last_updated) || Date.now() }; }); },
+      candles: function () { return getJSON('https://api.coingecko.com/api/v3/coins/solana/market_chart?vs_currency=usd&days=1').then(function (j) { return j.prices.map(function (p) { return { t: +p[0], c: +p[1] }; }); }); } }
+  ];
+  var srcIdx = 0, tk = null, lastOk = 0, candles = null, candleErr = false;
+
+  function tryTicker(i, n) {
+    if (n >= SOURCES.length) return Promise.reject(new Error('all feeds failed'));
+    var k = (i + n) % SOURCES.length;
+    return SOURCES[k].ticker().then(function (d) {
+      if (!fin(d.price)) throw new Error('bad price');
+      srcIdx = k; return d;
+    }).catch(function () { return tryTicker(i, n + 1); });
+  }
+  function tryCandles(i, n) {
+    if (n >= SOURCES.length) return Promise.reject(new Error('all feeds failed'));
+    var k = (i + n) % SOURCES.length;
+    return SOURCES[k].candles().then(function (c) {
+      c = c.filter(function (x) { return fin(x.t) && fin(x.c); }).sort(function (a, b) { return a.t - b.t; });
+      if (c.length < 2) throw new Error('no candles'); return c;
+    }).catch(function () { return tryCandles(i, n + 1); });
+  }
+  function refreshTicker() {
+    return tryTicker(srcIdx, 0).then(function (d) { tk = d; lastOk = Date.now(); $('priceErr').hidden = true; render(); })
+      .catch(function () { $('priceErr').hidden = !!tk && Date.now() - lastOk < 60000; render(); });
+  }
+  function refreshCandles() {
+    return tryCandles(srcIdx, 0).then(function (c) { candles = c; candleErr = false; drawChart(); })
+      .catch(function () { candleErr = true; drawChart(); });
+  }
+
+  // ---------- rendering ----------
+  function setSign(e, v) { e.classList.toggle('up', fin(v) && v > 0); e.classList.toggle('down', fin(v) && v < 0); }
+  function render() {
+    var P = tk ? tk.price : null;
+    $('price').textContent = money(P);
+    $('chg').textContent = tk ? spct(tk.change, 2) : '—'; setSign($('chg'), tk ? tk.change : null);
+    $('low').textContent = tk ? money(tk.low) : '—';
+    $('high').textContent = tk ? money(tk.high) : '—';
+    var a = account(P);
+    $('noSetup').hidden = !!state.positions;
+    $('equity').textContent = a ? money(a.equity) : '—';
+    $('liq').textContent = a ? (a.liq == null ? 'None' : money(a.liq)) : '—';
+    $('liq').classList.toggle('down', !!a && a.dist != null && a.dist < 10);
+    $('liq').classList.toggle('warn', !!a && a.dist != null && a.dist >= 10 && a.dist < 25);
+    $('liqdist').textContent = a && a.liq != null ? a.dist.toFixed(1) + '% ' + a.side : '—';
+    $('net').textContent = a ? qty(a.net) : '—';
+
+    var rows = ladder(P), open = rows.filter(function (r) { return !r.done; }), next = open[0];
+    $('allFilled').hidden = !(rows.length && !open.length);
+    var lv = $('levels'); lv.replaceChildren();
+    open.forEach(function (r) {
+      var hit = fin(P) && P >= r.price;
+      var c = el('div', 'chip' + (hit ? ' hit' : (next && r.id === next.id ? ' next' : '')));
+      c.append(el('span', 'p', money(r.price)), el('span', 's', spct(r.away, 1) + ' · ' + qty(r.qty) + ' SOL'));
+      lv.append(c);
+    });
+
+    var tb = $('planBody'); tb.replaceChildren();
+    open.forEach(function (r) {
+      var tr = el('tr', fin(P) && P >= r.price ? 'hit' : (next && r.id === next.id ? 'next' : ''));
+      var box = el('input', 'check'); box.type = 'checkbox'; box.setAttribute('aria-label', 'Filled at ' + money(r.price));
+      box.addEventListener('change', function () { setFilled(r.id, true); });
+      var cb = el('td'); cb.className = 'cb'; cb.append(box);
+      tr.append(el('td', '', money(r.price)), el('td', '', qty(r.qty)), el('td', '', spct(r.away, 1)), el('td', '', qty(r.left)), el('td', '', r.liqAfter == null ? 'None' : money(r.liqAfter)), cb);
+      tb.append(tr);
+    });
+
+    drawTrack(P, a, next);
+    var fl = $('filledList'); fl.replaceChildren();
+    var done = rows.filter(function (r) { return r.done; });
+    $('noneFilled').hidden = done.length > 0;
+    done.forEach(function (r) {
+      var row = el('div', 'filledrow small');
+      var u = el('button', 'btn2', 'Undo'); u.type = 'button'; u.addEventListener('click', function () { setFilled(r.id, false); });
+      row.append(el('span', '', money(r.price) + ' · ' + qty(r.qty) + ' SOL'), u);
+      fl.append(row);
+    });
+
+    var t = tk ? new Date(tk.time) : null;
+    $('tick').textContent = t && !isNaN(t) ? t.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', second: '2-digit' }) : '—';
+    $('src').textContent = tk ? ' · ' + SOURCES[srcIdx].name : '';
+    $('dot').classList.toggle('stale', !tk || Date.now() - lastOk > 60000);
+  }
+
+  function drawTrack(P, a, next) {
+    var box = $('track'); box.replaceChildren();
+    $('lgLiq').textContent = a && a.liq != null && a.side === 'below' ? 'Liquidation' : 'No liquidation price';
+    $('lgNext').textContent = next ? 'Next short close' : 'All closes filled';
+    if (!a || !fin(P)) { box.textContent = '—'; return; }
+    var left = a.liq != null && a.side === 'below' ? a.liq : 0;
+    var right = next ? next.price : Math.max(P * 1.25, P + 1);
+    var f = Math.min(1, Math.max(0, (P - left) / Math.max(right - left, 1e-9)));
+    var color = a.dist != null && a.dist < 10 ? 'var(--bad)' : a.dist != null && a.dist < 25 ? 'var(--warn)' : 'var(--ok)';
+    var bar = el('div', 'bar'), fill = el('div', 'fill'); fill.style.width = (f * 100) + '%'; fill.style.background = color; bar.append(fill);
+    var mark = el('div', 'mark'); mark.style.left = (f * 100) + '%';
+    var now = el('div', 'now', money(P)); now.style.left = (Math.min(0.9, Math.max(0.1, f)) * 100) + '%';
+    box.append(bar, mark, now, el('div', 'end l', money(left)), el('div', 'end r', next ? money(next.price) : '—'));
+  }
+
+  function drawChart() {
+    var box = $('chart');
+    $('chartErr').hidden = !candleErr || !!candles;
+    if (!candles || !box.clientWidth) return;
+    var pts = candles.slice(-25);
+    if (tk && tk.time > pts[pts.length - 1].t) pts = pts.concat([{ t: tk.time, c: tk.price, live: true }]);
+    var W = box.clientWidth, H = box.clientHeight || 200;
+    var lo = Math.min.apply(null, pts.map(function (p) { return p.c; })), hi = Math.max.apply(null, pts.map(function (p) { return p.c; }));
+    var padv = (hi - lo) * 0.08 || 1; lo -= padv; hi += padv;
+    var t0 = pts[0].t, t1 = pts[pts.length - 1].t;
+    var ml = 54, mr = 12, mt = 8, mb = 22;
+    var X = function (t) { return ml + (t - t0) / Math.max(t1 - t0, 1) * (W - ml - mr); };
+    var Y = function (v) { return mt + (hi - v) / (hi - lo) * (H - mt - mb); };
+    var NS = 'http://www.w3.org/2000/svg';
+    var svg = document.createElementNS(NS, 'svg'); svg.setAttribute('viewBox', '0 0 ' + W + ' ' + H); svg.setAttribute('role', 'img');
+    svg.setAttribute('aria-label', 'SOL price over the last 24 hours');
+    function s(tag, attrs) { var e = document.createElementNS(NS, tag); for (var k in attrs) e.setAttribute(k, attrs[k]); svg.appendChild(e); return e; }
+    for (var i = 0; i <= 4; i++) {
+      var v = lo + (hi - lo) * i / 4, y = Y(v);
+      s('line', { x1: ml, x2: W - mr, y1: y, y2: y, stroke: '#222', 'stroke-width': 1 });
+      s('text', { x: ml - 6, y: y + 4, 'text-anchor': 'end' }).textContent = '$' + v.toFixed(2);
+    }
+    var nx = Math.max(2, Math.min(6, Math.floor((W - ml - mr) / 90)));
+    for (var j = 0; j <= nx; j++) {
+      var tt = t0 + (t1 - t0) * j / nx, d = new Date(tt);
+      s('text', { x: X(tt), y: H - 6, 'text-anchor': j === 0 ? 'start' : j === nx ? 'end' : 'middle' }).textContent = d.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+    }
+    var line = pts.map(function (p, k) { return (k ? 'L' : 'M') + X(p.t).toFixed(1) + ',' + Y(p.c).toFixed(1); }).join('');
+    s('path', { d: line + 'L' + X(t1) + ',' + (H - mb) + 'L' + X(t0) + ',' + (H - mb) + 'Z', fill: '#4ade80', 'fill-opacity': 0.12, stroke: 'none' });
+    s('path', { d: line, fill: 'none', stroke: '#4ade80', 'stroke-width': 2 });
+    var last = pts[pts.length - 1];
+    s('circle', { cx: X(last.t), cy: Y(last.c), r: 4, fill: '#4ade80' });
+    var focus = s('circle', { r: 5, fill: '#000', stroke: '#4ade80', 'stroke-width': 2, visibility: 'hidden' });
+    var tip = el('div', 'tip'); tip.hidden = true;
+    function show(ev) {
+      var rect = svg.getBoundingClientRect(), px = (ev.touches ? ev.touches[0].clientX : ev.clientX) - rect.left;
+      var best = pts[0]; pts.forEach(function (p) { if (Math.abs(X(p.t) - px) < Math.abs(X(best.t) - px)) best = p; });
+      focus.setAttribute('cx', X(best.t)); focus.setAttribute('cy', Y(best.c)); focus.setAttribute('visibility', 'visible');
+      tip.hidden = false;
+      tip.textContent = new Date(best.t).toLocaleString([], { day: '2-digit', month: 'short', hour: '2-digit', minute: '2-digit' }) + (best.live ? ' (live)' : '') + ' · ' + money(best.c);
+      var tw = tip.offsetWidth; tip.style.left = Math.min(W - tw, Math.max(0, X(best.t) - tw / 2)) + 'px'; tip.style.top = Math.max(0, Y(best.c) - 38) + 'px';
+    }
+    svg.addEventListener('pointermove', show);
+    svg.addEventListener('pointerleave', function () { tip.hidden = true; focus.setAttribute('visibility', 'hidden'); });
+    box.replaceChildren(svg, tip);
+  }
+
+  // ---------- actions ----------
+  function setFilled(id, done) {
+    var s = state.plan.filter(function (x) { return x.id === id; })[0], p = state.positions;
+    if (!s || !p || !!s.done === done) return;
+    var sign = done ? 1 : -1;
+    p.short_qty = Math.max(0, Math.round((p.short_qty - sign * s.qty) * 1e6) / 1e6);
+    p.wallet = Math.round((p.wallet + sign * s.qty * (p.short_entry - s.price)) * 1e6) / 1e6;
+    s.done = done;
+    persist(); render();
+  }
+
+  function fillPosForm() {
+    var f = $('posForm'), p = state.positions, a = account(tk ? tk.price : null);
+    if (f.contains(document.activeElement)) return;
+    function put(k, v) { var i = f.elements.namedItem(k); if (i) i.value = fin(v) ? String(Math.round(v * 1e6) / 1e6) : ''; }
+    if (p) { put('long_qty', p.long_qty); put('long_entry', p.long_entry); put('short_qty', p.short_qty); put('short_entry', p.short_entry); put('mmr_pct', p.mmr_pct); }
+    put('equity', a ? Math.round(a.equity * 100) / 100 : null);
+    $('posSaved').hidden = true; $('posBad').hidden = true;
+  }
+  $('posForm').addEventListener('submit', function (e) {
+    e.preventDefault();
+    var f = e.target;
+    function g(k) { var i = f.elements.namedItem(k); if (!i || i.value === '') return null; var v = Number(i.value); return isFinite(v) ? v : null; }
+    var v = { long_qty: g('long_qty'), long_entry: g('long_entry'), short_qty: g('short_qty'), short_entry: g('short_entry'), equity: g('equity'), mmr_pct: g('mmr_pct') };
+    var P = tk ? tk.price : null;
+    var bad = Object.keys(v).some(function (k) { return v[k] == null; }) || !fin(P);
+    $('posBad').hidden = !bad; $('posSaved').hidden = true;
+    if (bad) return;
+    var upnl = v.long_qty * (P - v.long_entry) + v.short_qty * (v.short_entry - P);
+    state.positions = { long_qty: v.long_qty, long_entry: v.long_entry, short_qty: v.short_qty, short_entry: v.short_entry, mmr_pct: v.mmr_pct, wallet: Math.round((v.equity - upnl) * 1e6) / 1e6 };
+    persist(); render();
+    $('posSaved').hidden = false;
+  });
+
+  function planRow(s) {
+    var r = el('div', 'planrow'); r.dataset.id = s ? s.id : '';
+    var l1 = el('label', '', 'Close at ($)'), i1 = el('input'); i1.type = 'number'; i1.step = 'any'; i1.inputMode = 'decimal'; i1.name = 'price'; i1.value = s ? s.price : ''; l1.append(i1);
+    var l2 = el('label', '', 'Size (SOL)'), i2 = el('input'); i2.type = 'number'; i2.step = 'any'; i2.inputMode = 'decimal'; i2.name = 'qty'; i2.value = s ? s.qty : ''; l2.append(i2);
+    var x = el('button', 'btn2', '✕'); x.type = 'button'; x.setAttribute('aria-label', 'Remove step'); x.addEventListener('click', function () { r.remove(); });
+    r.append(l1, l2, x); return r;
+  }
+  function fillPlanEdit() {
+    var box = $('planEdit'); box.replaceChildren();
+    state.plan.filter(function (s) { return !s.done; }).sort(function (a, b) { return a.price - b.price; }).forEach(function (s) { box.append(planRow(s)); });
+    if (!box.children.length) box.append(planRow(null));
+    $('planSaved').hidden = true; $('planBad').hidden = true;
+  }
+  $('addStep').addEventListener('click', function () { $('planEdit').append(planRow(null)); });
+  $('savePlan').addEventListener('click', function () {
+    var rows = Array.prototype.slice.call($('planEdit').querySelectorAll('.planrow'));
+    var bad = false, open = [];
+    rows.forEach(function (r, i) {
+      var pr = Number(r.querySelector('[name=price]').value), q = Number(r.querySelector('[name=qty]').value);
+      var empty = r.querySelector('[name=price]').value === '' && r.querySelector('[name=qty]').value === '';
+      if (empty) return;
+      if (!(pr > 0) || !(q > 0)) { bad = true; return; }
+      open.push({ id: r.dataset.id || ('s' + Date.now() + '_' + i), price: pr, qty: q, done: false });
+    });
+    $('planBad').hidden = !bad; $('planSaved').hidden = true;
+    if (bad) return;
+    state.plan = state.plan.filter(function (s) { return s.done; }).concat(open);
+    persist(); render(); fillPlanEdit();
+    $('planSaved').hidden = false;
+  });
+
+  // ---------- screens ----------
+  var screen = 0, N = 4;
+  function go(i) {
+    screen = ((i % N) + N) % N;
+    Array.prototype.forEach.call(document.querySelectorAll('.screen'), function (s) { s.classList.toggle('off', +s.dataset.screen !== screen); });
+    Array.prototype.forEach.call(document.querySelectorAll('.pip'), function (b) { b.classList.toggle('on', +b.dataset.go === screen); });
+    if (screen === 2) drawChart();
+    if (screen === 3) { fillPosForm(); fillPlanEdit(); }
+  }
+  $('screens').addEventListener('click', function (e) {
+    if (e.target.closest('button, input, label, select, textarea, a, form, td.cb, .planrow')) return;
+    go(screen + 1);
+  });
+  Array.prototype.forEach.call(document.querySelectorAll('.pip'), function (b) { b.addEventListener('click', function () { go(+b.dataset.go); }); });
+  document.addEventListener('keydown', function (e) {
+    if (e.target.closest && e.target.closest('input')) return;
+    if (e.key === 'ArrowRight' || e.key === ' ') { e.preventDefault(); go(screen + 1); }
+    if (e.key === 'ArrowLeft') { e.preventDefault(); go(screen - 1); }
+  });
+  window.addEventListener('resize', function () { if (screen === 2) drawChart(); });
+
+  // ---------- keep screen on ----------
+  var wanted = false, lock = null;
+  function showWake(on) { $('wakeBtn').classList.toggle('on', on); $('wakeBtn').textContent = on ? 'On ✓' : 'Keep on'; }
+  function getLock() {
+    if (!navigator.wakeLock) { wanted = false; showWake(false); $('wakeFail').hidden = false; return; }
+    navigator.wakeLock.request('screen').then(function (l) {
+      lock = l; showWake(true); $('wakeFail').hidden = true;
+      l.addEventListener('release', function () { lock = null; if (!wanted) showWake(false); });
+    }).catch(function () { wanted = false; showWake(false); $('wakeFail').hidden = false; });
+  }
+  $('wakeBtn').addEventListener('click', function () {
+    if (wanted) { wanted = false; if (lock) lock.release().catch(function () {}); lock = null; showWake(false); return; }
+    wanted = true; getLock();
+  });
+
+  // ---------- timers ----------
+  var timers = [];
+  function start() {
+    stop();
+    refreshTicker(); refreshCandles();
+    timers.push(setInterval(refreshTicker, 15000));
+    timers.push(setInterval(refreshCandles, 300000));
+    timers.push(setInterval(render, 5000));
+  }
+  function stop() { timers.forEach(clearInterval); timers = []; }
+  document.addEventListener('visibilitychange', function () {
+    if (document.visibilityState === 'visible') { start(); if (wanted && !lock) getLock(); } else stop();
+  });
+  // Nudge the layout a few pixels every couple of minutes so nothing sits in one spot on an OLED screen all day.
+  var shifts = [[0, 0], [2, 1], [-1, 2], [-2, -1], [1, -2]], si = 0;
+  setInterval(function () { si = (si + 1) % shifts.length; $('app').style.transform = 'translate(' + shifts[si][0] + 'px,' + shifts[si][1] + 'px)'; }, 120000);
+
+  var standalone = window.navigator.standalone === true || (window.matchMedia && matchMedia('(display-mode: standalone)').matches);
+  var ios = /iPhone|iPad|iPod/.test(navigator.userAgent);
+  $('a2hs').hidden = !(ios && !standalone);
+
+  render();
+  start();
+})();
+</script>
+</body>
+</html>
